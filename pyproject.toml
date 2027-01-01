@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffusion-model-from-scratch"
+version = "1.0.0"
+description = "Denoising Diffusion Probabilistic Model (DDPM) from scratch in pure NumPy: linear/cosine noise schedules, time-conditioned MLP denoiser trained to predict added noise, ancestral sampling, and honest evaluation (histogram distance and nearest-template distance vs a Gaussian-fit baseline) on synthetic 2-D moons and 8x8 digit-like patterns. Fully offline, no dataset download, no API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy==1.26.4"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+diffmodel = "diffmodel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
